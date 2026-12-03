@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "206800976159",
+    "project_id": "beasiswaku-9d196",
+    "storage_bucket": "beasiswaku-9d196.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:206800976159:android:417c4f3475b9528edb582a",
+        "android_client_info": {
+          "package_name": "com.example.beasiswaku"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBkOhFfTfiMv5Sn8WVPg4B_TDFdlRoqT9M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:206800976159:android:f933192e3d7fd607db582a",
+        "android_client_info": {
+          "package_name": "com.example.beasiswakuapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBkOhFfTfiMv5Sn8WVPg4B_TDFdlRoqT9M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

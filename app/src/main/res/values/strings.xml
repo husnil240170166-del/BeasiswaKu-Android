@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BeasiswaKu</string>
+    <string name="btn_logout">Logout</string>
+    <string name="header_subtitle">Temukan peluang pendanaan pendidikan terbaik untuk masa depanmu</string>
+    <string name="hint_search">Cari nama, kategori, atau penyelenggara…</string>
+    <string name="empty_beasiswa">Belum ada data beasiswa.\nTekan tombol + di bawah untuk menambah.</string>
+    <string name="empty_search">Data beasiswa tidak ditemukan.</string>
+    <string name="cd_tambah_beasiswa">Tambah Beasiswa</string>
+    <string name="menu_beranda">Beranda</string>
+    <string name="menu_profil">Profil</string>
+    <string name="profil_title">Informasi Akun Pengguna</string>
+    <string name="profil_app_desc">BeasiswaKu v1.0 — Aplikasi Informasi &amp; Manajemen Beasiswa Mahasiswa.</string>
+    <string name="btn_edit">Edit</string>
+    <string name="btn_hapus">Hapus</string>
+</resources>

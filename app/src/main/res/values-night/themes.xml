@@ -1,0 +1,17 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Theme.BeasiswaKuApp" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <!-- Warna Utama Pink -->
+        <item name="colorPrimary">@color/primary_indigo</item>
+        <item name="colorPrimaryVariant">@color/primary_indigo</item>
+        <item name="colorOnPrimary">@color/white</item>
+
+        <!-- Warna Sekunder / Aksen Pink -->
+        <item name="colorSecondary">@color/primary_blue</item>
+        <item name="colorSecondaryVariant">@color/accent_teal</item>
+        <item name="colorOnSecondary">@color/white</item>
+
+        <!-- Warna Status Bar Paling Atas (Jam & Baterai) -->
+        <item name="android:statusBarColor">@color/primary_indigo</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

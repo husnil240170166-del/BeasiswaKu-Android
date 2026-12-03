@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <color name="primary_indigo">#BE185D</color>
+    <color name="primary_blue">#EC4899</color>
+    <color name="accent_teal">#F472B6</color>
+    <color name="bg_surface">#FFF5F7</color>
+    <color name="pink_soft">#FCE7F3</color>
+    <color name="pink_border">#FBCFE8</color>
+    <color name="text_dark">#1F2937</color>
+    <color name="text_muted">#6B7280</color>
+    <color name="danger_red">#E11D48</color>
+</resources>

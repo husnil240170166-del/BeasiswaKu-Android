@@ -14,12 +14,12 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@color/primary_indigo"
+            android:background="@drawable/bg_header_gradient"
             android:elevation="6dp"
             android:orientation="vertical"
             android:paddingHorizontal="20dp"
-            android:paddingTop="20dp"
-            android:paddingBottom="24dp">
+            android:paddingTop="24dp"
+            android:paddingBottom="26dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -34,37 +34,75 @@
                     android:orientation="vertical">
 
                     <TextView
+                        android:id="@+id/tvGreeting"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:text="Selamat datang unill!"
+                        android:textColor="#FCE7F3"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
                         android:text="@string/app_name"
                         android:textColor="@color/white"
-                        android:textSize="24sp"
+                        android:textSize="26sp"
                         android:textStyle="bold" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
+                        android:layout_marginTop="2dp"
                         android:text="@string/header_subtitle"
                         android:textColor="#FCE7F3"
-                        android:textSize="13sp" />
+                        android:textSize="12sp"
+                        android:textStyle="italic" />
                 </LinearLayout>
 
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnLogout"
-                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                <LinearLayout
                     android:layout_width="wrap_content"
-                    android:layout_height="38dp"
+                    android:layout_height="wrap_content"
                     android:layout_marginStart="12dp"
-                    android:insetTop="0dp"
-                    android:insetBottom="0dp"
-                    android:text="@string/btn_logout"
-                    android:textAllCaps="false"
-                    android:textColor="@color/white"
-                    android:textSize="12sp"
-                    app:backgroundTint="#26FFFFFF"
-                    app:cornerRadius="50dp"
-                    app:strokeColor="#99FFFFFF" />
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cardProfileHeader"
+                        android:layout_width="64dp"
+                        android:layout_height="64dp"
+                        app:cardCornerRadius="32dp"
+                        app:cardElevation="4dp"
+                        app:strokeColor="@color/white"
+                        app:strokeWidth="2dp">
+
+                        <ImageView
+                            android:id="@+id/ivHeaderProfile"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:contentDescription="@string/menu_profil"
+                            android:scaleType="centerCrop"
+                            android:src="@drawable/foto_profil" />
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnLogout"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="28dp"
+                        android:layout_marginTop="6dp"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:minWidth="0dp"
+                        android:paddingHorizontal="12dp"
+                        android:text="@string/btn_logout"
+                        android:textAllCaps="false"
+                        android:textColor="@color/white"
+                        android:textSize="11sp"
+                        app:backgroundTint="#26FFFFFF"
+                        app:cornerRadius="50dp"
+                        app:strokeColor="#99FFFFFF" />
+                </LinearLayout>
             </LinearLayout>
         </LinearLayout>
 
@@ -84,7 +122,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginHorizontal="16dp"
-                    android:layout_marginTop="14dp"
+                    android:layout_marginTop="16dp"
                     android:layout_marginBottom="6dp"
                     android:hint="@string/hint_search"
                     android:textColorHint="@color/text_muted"
@@ -153,19 +191,20 @@
                         android:padding="28dp">
 
                         <com.google.android.material.card.MaterialCardView
-                            android:layout_width="76dp"
-                            android:layout_height="76dp"
+                            android:layout_width="84dp"
+                            android:layout_height="84dp"
                             app:cardBackgroundColor="@color/pink_soft"
-                            app:cardCornerRadius="38dp"
-                            app:cardElevation="0dp">
+                            app:cardCornerRadius="42dp"
+                            app:cardElevation="2dp"
+                            app:strokeColor="@color/primary_indigo"
+                            app:strokeWidth="2dp">
 
                             <ImageView
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
                                 android:contentDescription="@string/menu_profil"
-                                android:padding="18dp"
-                                android:src="@android:drawable/ic_menu_myplaces"
-                                app:tint="@color/primary_indigo" />
+                                android:scaleType="centerCrop"
+                                android:src="@drawable/foto_profil" />
                         </com.google.android.material.card.MaterialCardView>
 
                         <TextView

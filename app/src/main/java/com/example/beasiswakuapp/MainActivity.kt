@@ -20,6 +20,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var db: FirebaseFirestore
     private lateinit var adapter: BeasiswaAdapter
     private val semuaBeasiswa = mutableListOf<Beasiswa>()
+    private var kategoriTerpilih = "Semua"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -33,6 +34,7 @@ class MainActivity : AppCompatActivity() {
 
         setupRecyclerView()
         setupBottomNavigation()
+        setupFilterChips()
         loadDataFirestore()
 
         binding.fabTambah.setOnClickListener {
@@ -55,6 +57,18 @@ class MainActivity : AppCompatActivity() {
             }
             override fun afterTextChanged(s: Editable?) {}
         })
+    }
+
+    private fun setupFilterChips() {
+        binding.chipGroupKategori.setOnCheckedStateChangeListener { _, checkedIds ->
+            kategoriTerpilih = when (checkedIds.firstOrNull()) {
+                R.id.chipDalamNegeri -> "Dalam Negeri"
+                R.id.chipBantuan -> "Bantuan Pendidikan"
+                R.id.chipLuarNegeri -> "Luar Negeri"
+                else -> "Semua"
+            }
+            filterData(binding.etSearch.text.toString())
+        }
     }
 
     private fun setupBottomNavigation() {
@@ -135,25 +149,43 @@ class MainActivity : AppCompatActivity() {
                 semuaBeasiswa.add(item)
             }
 
+            // Perbarui angka statistik di header secara otomatis
+            binding.tvTotalBeasiswa.text = semuaBeasiswa.size.toString()
+            val jumlahKategoriUnik = semuaBeasiswa.map { it.kategori.trim() }
+                .filter { it.isNotEmpty() }
+                .distinct()
+                .size
+            binding.tvTotalKategori.text = jumlahKategoriUnik.toString()
+
             filterData(binding.etSearch.text.toString())
         }
     }
 
     private fun filterData(keyword: String) {
-        val hasil = if (keyword.isEmpty()) {
-            semuaBeasiswa
-        } else {
-            semuaBeasiswa.filter {
-                it.nama.contains(keyword, ignoreCase = true) ||
-                        it.kategori.contains(keyword, ignoreCase = true) ||
-                        it.penyelenggara.contains(keyword, ignoreCase = true)
+        val hasil = semuaBeasiswa.filter { item ->
+            val cocokKategori = if (kategoriTerpilih == "Semua") {
+                true
+            } else {
+                item.kategori.contains(kategoriTerpilih, ignoreCase = true)
             }
+
+            val cocokKeyword = if (keyword.isEmpty()) {
+                true
+            } else {
+                item.nama.contains(keyword, ignoreCase = true) ||
+                        item.kategori.contains(keyword, ignoreCase = true) ||
+                        item.penyelenggara.contains(keyword, ignoreCase = true)
+            }
+
+            cocokKategori && cocokKeyword
         }
+
         adapter.updateData(hasil)
+        binding.tvJumlahTampil.text = "${hasil.size} Program"
 
         if (hasil.isEmpty()) {
             binding.tvEmpty.visibility = View.VISIBLE
-            binding.tvEmpty.text = if (keyword.isNotEmpty()) {
+            binding.tvEmpty.text = if (keyword.isNotEmpty() || kategoriTerpilih != "Semua") {
                 getString(R.string.empty_search)
             } else {
                 getString(R.string.empty_beasiswa)
